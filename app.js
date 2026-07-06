@@ -26,6 +26,8 @@ const assetRoutes = require("./routes/assetRoutes");
 const serviceRoutes = require("./routes/serviceRoutes");
 const inventoryLocationRoutes = require("./routes/inventoryLocationRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
+const attendanceRoutes = require("./routes/attendanceRoutes");
+const trackingRoutes = require("./routes/trackingRoutes");
 
 var app = express();
 const corsOptions = {
@@ -65,6 +67,8 @@ app.use("/v1",assetRoutes);
 app.use("/v1",serviceRoutes);
 app.use("/v1",inventoryLocationRoutes);
 app.use("/v1",dashboardRoutes);
+app.use("/v1",attendanceRoutes);
+app.use("/v1",trackingRoutes);
 
 
 // mongoose.connect('mongodb://127.0.0.1:27017/prismplusservice').then(()=>{
@@ -73,8 +77,8 @@ app.use("/v1",dashboardRoutes);
 
 
 
-// mongoose.connect('mongodb://127.0.0.1:27017/prismplusservice')
-mongoose.connect("mongodb://appuser:Falcon-Matrix-Comet-73%21Nova-Titan-Vortex-48@127.0.0.1:27017/prismplusservice?authSource=prismplusservice")
+// mongoose.connect("mongodb://appuser:Falcon-Matrix-Comet-73%21Nova-Titan-Vortex-48@127.0.0.1:27017/prismplusservice?authSource=prismplusservice")
+mongoose.connect('mongodb://127.0.0.1:27017/prismplusservice')
 .then(() => {
   console.log("Database connected !!");
 })
