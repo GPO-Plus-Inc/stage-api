@@ -3,6 +3,7 @@ const Token = require("../../modal/opaque/tokenModal");
 const Role = require("../../modal/admin/roleModal");
 const bcrypt = require("bcryptjs");
 const crypto = require("crypto");
+const Attendance = require("../modal/attendance/attendanceModal");
 
 exports.login = async (req, res) => {
 
@@ -137,31 +138,45 @@ exports.bootstrap = async (req, res) => {
             });
         }
 
-        res.json({
-            user: {
-                id: user._id,
-                name: user.name,
-                email: user.email,
-                role: user.role_id?.name
-            },
+        const attendance = await Attendance.findOne({user_id: user._id,date: new Date().toISOString().split("T")[0]}).sort({ createdAt: -1 });
 
-            attendance: {
-                status: "clocked_out",
-                clock_in_time: null,
-                clock_out_time: null,
-                lunch_minutes: 0,
-                break_minutes: 0,
-                worked_minutes: 0
-            },
+       res.json({
+    user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role_id?.name
+    },
 
-            today_jobs: [],
-            recent_jobs: [],
-            tracking: {
-                enabled: false
-            },
+    attendance: attendance
+        ? {
+            status: attendance.status,
+            clock_in_time: attendance.clock_in_time,
+            clock_out_time: attendance.clock_out_time,
+            lunch_minutes: attendance.lunch_minutes || 0,
+            break_minutes: attendance.break_minutes || 0,
+            worked_minutes: attendance.worked_minutes || 0
+        }
+        : {
+            status: "clocked_out",
+            clock_in_time: null,
+            clock_out_time: null,
+            lunch_minutes: 0,
+            break_minutes: 0,
+            worked_minutes: 0
+        },
 
-            notifications_count: 0
-        });
+    today_jobs: [],
+    recent_jobs: [],
+
+    tracking: {
+        enabled:
+            attendance &&
+            attendance.status === "clocked_in"
+    },
+
+    notifications_count: 0
+});
 
     } catch (error) {
 
