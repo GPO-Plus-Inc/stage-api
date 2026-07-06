@@ -3,7 +3,7 @@ const Token = require("../../modal/opaque/tokenModal");
 const Role = require("../../modal/admin/roleModal");
 const bcrypt = require("bcryptjs");
 const crypto = require("crypto");
-const Attendance = require("../modal/attendance/attendanceModal");
+const Attendance = require("../../modal/attendance/attendanceModal");
 
 exports.login = async (req, res) => {
 
