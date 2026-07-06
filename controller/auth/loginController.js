@@ -111,3 +111,63 @@ exports.me = async (req, res) => {
 
   }
 };
+
+
+exports.bootstrap = async (req, res) => {
+
+    try {
+
+        const token = req.cookies.auth_token;
+
+        const tokenRecord = await Token.findOne({ token });
+
+        if (!tokenRecord) {
+            return res.status(401).json({
+                message: "Unauthorized"
+            });
+        }
+
+        const user = await User.findById(
+            tokenRecord.user_id
+        ).populate("role_id");
+
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found"
+            });
+        }
+
+        res.json({
+            user: {
+                id: user._id,
+                name: user.name,
+                email: user.email,
+                role: user.role_id?.name
+            },
+
+            attendance: {
+                status: "clocked_out",
+                clock_in_time: null,
+                clock_out_time: null,
+                lunch_minutes: 0,
+                break_minutes: 0,
+                worked_minutes: 0
+            },
+
+            today_jobs: [],
+            recent_jobs: [],
+            tracking: {
+                enabled: false
+            },
+
+            notifications_count: 0
+        });
+
+    } catch (error) {
+
+        res.status(500).json({
+            message: error.message
+        });
+
+    }
+};
