@@ -70,6 +70,12 @@ exports.updateRolePermissions = async (req, res) => {
       { new: true }
     );
 
+    if (!role) {
+      return res.status(404).json({
+        message: "Not found"
+      });
+    }
+
     res.json({
       success: true,
       data: role

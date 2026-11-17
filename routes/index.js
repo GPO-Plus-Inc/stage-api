@@ -4,10 +4,12 @@ const router = express.Router();
 const {createUser,getUsers,getUsersByRole,getOrg} = require("../controller/admin/userController");
 const auth = require("../middleware/authMiddleware");
 const permission = require("../middleware/checkPermission");
+const requireAdmin = require("../middleware/requireAdmin");
 
 router.post(
   "/users",
   auth,
+  requireAdmin,
   permission("user.create"),
   createUser
 );

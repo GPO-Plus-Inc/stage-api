@@ -13,9 +13,21 @@ exports.createUser = async (req, res) => {
       name,
       email,
       password,
-      role_id,
-      organization_id
+      role_id
     } = req.body;
+
+    const organization_id = req.user.organization_id;
+
+    const role = await Role.findOne({
+      _id: role_id,
+      organization_id
+    });
+
+    if (!role) {
+      return res.status(404).json({
+        message: "Not found"
+      });
+    }
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
