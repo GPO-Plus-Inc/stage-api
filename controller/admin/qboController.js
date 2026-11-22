@@ -48,7 +48,6 @@ exports.callbackQBO = async (req, res) => {
       }
     );
 
-    console.log("TOKEN RESPONSE:", tokenRes.data);
 
     const { refresh_token } = tokenRes.data;
 
@@ -74,8 +73,12 @@ exports.callbackQBO = async (req, res) => {
       refresh_token,
     });
   } catch (err) {
-    console.error("CALLBACK ERROR:", err.response?.data || err.message);
-    res.status(500).send(err.response?.data || err.message);
+    // Never log or echo Intuit response bodies: they can carry tokens.
+    console.error("CALLBACK ERROR:", {
+      status: err.response?.status,
+      error: err.response?.data?.error || err.code || "unknown",
+    });
+    res.status(500).json({ success: false, message: "QuickBooks connection failed" });
   }
 };
 
